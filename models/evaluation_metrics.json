@@ -1,0 +1,259 @@
+{
+  "dataset_rows": 1200,
+  "train_rows": 960,
+  "test_rows": 240,
+  "missing_values_before_imputation": {
+    "parental_education": 24,
+    "assignment_completion_rate": 24,
+    "sleep_hours": 24
+  },
+  "best_model": "Ridge Regression",
+  "model_comparison": [
+    {
+      "model": "Ridge Regression",
+      "cv_rmse_mean": 4.272,
+      "cv_mae_mean": 3.392,
+      "cv_r2_mean": 0.8439,
+      "train_r2": 0.8513,
+      "test_rmse": 4.479,
+      "test_mae": 3.613,
+      "test_r2": 0.8106,
+      "rmse_ci_95": [
+        4.092,
+        4.837
+      ],
+      "mae_ci_95": [
+        3.276,
+        3.956
+      ],
+      "r2_ci_95": [
+        0.7599,
+        0.8463
+      ]
+    },
+    {
+      "model": "Linear Regression",
+      "cv_rmse_mean": 4.272,
+      "cv_mae_mean": 3.391,
+      "cv_r2_mean": 0.8438,
+      "train_r2": 0.8514,
+      "test_rmse": 4.484,
+      "test_mae": 3.618,
+      "test_r2": 0.8102,
+      "rmse_ci_95": [
+        4.095,
+        4.843
+      ],
+      "mae_ci_95": [
+        3.281,
+        3.961
+      ],
+      "r2_ci_95": [
+        0.759,
+        0.8461
+      ]
+    },
+    {
+      "model": "Gradient Boosting",
+      "cv_rmse_mean": 4.878,
+      "cv_mae_mean": 3.911,
+      "cv_r2_mean": 0.7971,
+      "train_r2": 0.8938,
+      "test_rmse": 4.769,
+      "test_mae": 3.764,
+      "test_r2": 0.7853,
+      "rmse_ci_95": [
+        4.314,
+        5.189
+      ],
+      "mae_ci_95": [
+        3.391,
+        4.104
+      ],
+      "r2_ci_95": [
+        0.7302,
+        0.8275
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "cv_rmse_mean": 5.675,
+      "cv_mae_mean": 4.494,
+      "cv_r2_mean": 0.7253,
+      "train_r2": 0.872,
+      "test_rmse": 5.498,
+      "test_mae": 4.298,
+      "test_r2": 0.7146,
+      "rmse_ci_95": [
+        4.92,
+        5.998
+      ],
+      "mae_ci_95": [
+        3.823,
+        4.702
+      ],
+      "r2_ci_95": [
+        0.6585,
+        0.7591
+      ]
+    },
+    {
+      "model": "Naive Baseline (Mean)",
+      "cv_rmse_mean": 10.871,
+      "cv_mae_mean": 8.902,
+      "cv_r2_mean": -0.0068,
+      "train_r2": 0.0,
+      "test_rmse": 10.323,
+      "test_mae": 8.132,
+      "test_r2": -0.006,
+      "rmse_ci_95": [
+        9.381,
+        11.171
+      ],
+      "mae_ci_95": [
+        7.375,
+        8.935
+      ],
+      "r2_ci_95": [
+        -0.0469,
+        -0.0
+      ]
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "study_hours_per_week",
+      "importance_mean": 4.533,
+      "importance_std": 0.3325
+    },
+    {
+      "feature": "previous_gpa",
+      "importance_mean": 3.5711,
+      "importance_std": 0.2234
+    },
+    {
+      "feature": "attendance_rate",
+      "importance_mean": 2.3136,
+      "importance_std": 0.2333
+    },
+    {
+      "feature": "assignment_completion_rate",
+      "importance_mean": 0.8834,
+      "importance_std": 0.0916
+    },
+    {
+      "feature": "tutoring_sessions",
+      "importance_mean": 0.4665,
+      "importance_std": 0.0906
+    },
+    {
+      "feature": "parental_education",
+      "importance_mean": 0.4391,
+      "importance_std": 0.0916
+    },
+    {
+      "feature": "internet_access",
+      "importance_mean": 0.3172,
+      "importance_std": 0.047
+    },
+    {
+      "feature": "sleep_hours",
+      "importance_mean": 0.0754,
+      "importance_std": 0.0411
+    },
+    {
+      "feature": "extracurricular_hours",
+      "importance_mean": 0.0372,
+      "importance_std": 0.0237
+    },
+    {
+      "feature": "stress_level",
+      "importance_mean": 0.0311,
+      "importance_std": 0.0325
+    },
+    {
+      "feature": "gender",
+      "importance_mean": -0.0051,
+      "importance_std": 0.0024
+    },
+    {
+      "feature": "learning_style",
+      "importance_mean": -0.034,
+      "importance_std": 0.0154
+    }
+  ],
+  "slice_error_analysis": {
+    "internet_access": [
+      {
+        "group": "No",
+        "count": 29,
+        "mae": 3.864,
+        "rmse": 5.169
+      },
+      {
+        "group": "Yes",
+        "count": 211,
+        "mae": 3.579,
+        "rmse": 4.376
+      }
+    ],
+    "gender": [
+      {
+        "group": "Female",
+        "count": 125,
+        "mae": 3.438,
+        "rmse": 4.207
+      },
+      {
+        "group": "Male",
+        "count": 111,
+        "mae": 3.795,
+        "rmse": 4.735
+      },
+      {
+        "group": "Non-Binary",
+        "count": 4,
+        "mae": 4.03,
+        "rmse": 5.353
+      }
+    ],
+    "parental_education": [
+      {
+        "group": "Associate",
+        "count": 45,
+        "mae": 3.812,
+        "rmse": 4.883
+      },
+      {
+        "group": "Bachelor",
+        "count": 87,
+        "mae": 3.783,
+        "rmse": 4.63
+      },
+      {
+        "group": "High School",
+        "count": 50,
+        "mae": 3.668,
+        "rmse": 4.433
+      },
+      {
+        "group": "Master",
+        "count": 36,
+        "mae": 3.217,
+        "rmse": 3.968
+      },
+      {
+        "group": "Missing",
+        "count": 6,
+        "mae": 2.963,
+        "rmse": 3.598
+      },
+      {
+        "group": "PhD",
+        "count": 16,
+        "mae": 3.094,
+        "rmse": 3.959
+      }
+    ]
+  }
+}
