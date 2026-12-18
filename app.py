@@ -17,6 +17,7 @@ from train_model import (
     NUMERIC_FEATURES,
     ORDINAL_FEATURES,
     score_to_tier,
+    train_and_evaluate,
 )
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -75,7 +76,20 @@ def load_test_predictions() -> pd.DataFrame:
 
 @st.cache_resource
 def load_model():
-    return joblib.load(MODEL_PATH)
+    try:
+        return joblib.load(MODEL_PATH)
+    except Exception:
+        # Retrain in-place if pickle format differs across cloud Python/NumPy runtimes
+        train_and_evaluate(DATA_PATH, BASE_DIR / "models")
+        return joblib.load(MODEL_PATH)
+
+
+def ensure_artifacts() -> None:
+    if not DATA_PATH.exists():
+        st.error("Dataset file `student_performance_dataset.csv` is missing.")
+        st.stop()
+    if not MODEL_PATH.exists() or not METRICS_PATH.exists() or not TEST_PRED_PATH.exists():
+        train_and_evaluate(DATA_PATH, BASE_DIR / "models")
 
 
 def build_recommendations(inputs: dict) -> list[str]:
@@ -99,14 +113,12 @@ def build_recommendations(inputs: dict) -> list[str]:
 
 
 def main() -> None:
-    if not DATA_PATH.exists() or not MODEL_PATH.exists() or not METRICS_PATH.exists():
-        st.error("Required data or model artifacts are missing. Run `generate_dataset.py` and `train_model.py` first.")
-        st.stop()
+    ensure_artifacts()
 
     df = load_dataset()
+    model = load_model()
     metrics = load_metrics()
     test_pred_df = load_test_predictions()
-    model = load_model()
 
     st.markdown('<div class="main-header">Student Performance Analysis & Prediction System</div>', unsafe_allow_html=True)
     st.markdown(
